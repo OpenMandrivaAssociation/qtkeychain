@@ -113,7 +113,6 @@ This package contains development files for qt6keychain.
 %files -n %{libqt6name}
 %license COPYING
 %{_libdir}/libqt6keychain.so.1
-%{_libdir}/libqt6keychain.so.0*
  
 %files -n %{devqt6name}
 %{_includedir}/qt6keychain/
