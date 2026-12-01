@@ -127,8 +127,9 @@ This package contains development files for qt6keychain.
 
 %build	
 %if %{with qt5}
-export CMAKE_BUILD_DIR=build-qt5
+# 0.18 builds Qt 6 unless this is set. cmake_qt5 leaves us in build/.
 %cmake_qt5
+cmake . -DBUILD_WITH_QT5:BOOL=ON
 %make_build
 cd ..
 %endif
