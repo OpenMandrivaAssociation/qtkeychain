@@ -128,12 +128,13 @@ This package contains development files for qt6keychain.
 
 %build	
 %if %{with qt5}
-# 0.18 defaults to Qt 6, and the qt5 cmake macro does not take -D arguments.
-sed -i '/option(BUILD_WITH_QT5 /s/ OFF)/ ON)/' CMakeLists.txt
-%cmake_qt5
+# ECM QtVersionOption caches BUILD_WITH_QT5 as OFF before the project
+# option() line, so editing that default still builds Qt 6. The qt5 cmake
+# macro appends these arguments to the first configure.
+%cmake_qt5 -DBUILD_WITH_QT5:BOOL=ON -DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=ON
 %make_build
+test -e bin/libqt5keychain.so.%{version}
 cd ..
-sed -i '/option(BUILD_WITH_QT5 /s/ ON)/ OFF)/' CMakeLists.txt
 %endif
 	
 %if %{with qt6}
