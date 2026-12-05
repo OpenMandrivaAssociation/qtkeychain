@@ -79,10 +79,10 @@ This package contains the header files and .so libraries for developing
 %{name}.
 
 %files -n %{devname}
-%{_includedir}/*
-%{_libdir}/*.so
+%{_includedir}/qt5keychain/
+%{_libdir}/libqt5keychain.so
 %{_libdir}/cmake/Qt5Keychain
-%{_prefix}/mkspecs/modules/*
+%{_libdir}/qt5/mkspecs/modules/qt_Qt5Keychain.pri
 %endif
 #----------------------------------------------------------------------------
 
@@ -112,13 +112,14 @@ This package contains development files for qt6keychain.
 %if %{with qt6}
 %files -n %{libqt6name}
 %license COPYING
-%{_libdir}/libqt6keychain.so.1
+%{_libdir}/libqt6keychain.so.%{major}
+%{_libdir}/libqt6keychain.so.%{version}
  
 %files -n %{devqt6name}
 %{_includedir}/qt6keychain/
 %{_libdir}/cmake/Qt6Keychain/
 %{_libdir}/libqt6keychain.so
-%{_qtdir}/mkspecs/modules/*.pri
+%{_qtdir}/mkspecs/modules/qt_Qt6Keychain.pri
 %endif
 #---------------------------------------------------------------------------- 
 
@@ -127,11 +128,12 @@ This package contains development files for qt6keychain.
 
 %build	
 %if %{with qt5}
-# 0.18 builds Qt 6 unless this is set. cmake_qt5 leaves us in build/.
+# 0.18 defaults to Qt 6, and the qt5 cmake macro does not take -D arguments.
+sed -i '/option(BUILD_WITH_QT5 /s/ OFF)/ ON)/' CMakeLists.txt
 %cmake_qt5
-cmake . -DBUILD_WITH_QT5:BOOL=ON
 %make_build
 cd ..
+sed -i '/option(BUILD_WITH_QT5 /s/ ON)/ OFF)/' CMakeLists.txt
 %endif
 	
 %if %{with qt6}
